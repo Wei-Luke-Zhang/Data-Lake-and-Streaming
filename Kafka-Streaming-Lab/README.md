@@ -58,5 +58,10 @@ This part builds directly on Part I and represents a more realistic streaming sc
 ##  Requirements
 
 - Docker
-- Python 3.9+
+- Python 3.9 for this completed implementation (tested with 3.9.6)
 - Kafka running via Docker
+
+The original exercise specifies Python 3.9+. This implementation retains its
+original `kafka-python==2.0.2` dependency and requires Python 3.9 for
+reproducibility. Python 3.14 fails to import that dependency; newer Python
+versions are not supported by this submission. See `RUNBOOK.md` for setup.

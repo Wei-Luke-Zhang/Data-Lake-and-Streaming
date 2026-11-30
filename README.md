@@ -43,10 +43,13 @@ schema evolution, validation, and raw/filtered/error topic routing.
 - Verification: seven offline tests, seven recorded integration checks, and
   focused real-broker checks for malformed payloads.
 - Tested environment: Python 3.9.6 and Apache Kafka 3.9.1 on Docker Desktop.
+- Required runtime for the Kafka assignment: Python 3.9. The retained
+  `kafka-python==2.0.2` dependency does not import on Python 3.14; newer
+  Python versions are not supported by this submission.
 
 ```bash
 cd Kafka-Streaming-Lab
-python3 -m venv .venv
+python3.9 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 docker compose -f docker_compose.yml up -d --wait

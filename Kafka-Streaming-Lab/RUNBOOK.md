@@ -14,12 +14,18 @@ Open Docker Desktop. From this directory:
 ```bash
 export PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
 docker compose -f docker_compose.yml up -d --wait
-python3 -m venv .venv
+python3.9 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python setup_topics.py
 ```
 
-The implementation was tested with Python 3.9.6. Kafka 3.9.1 runs as a
+Use Python 3.9 (tested with 3.9.6), not an arbitrary `python3` installation.
+The retained `kafka-python==2.0.2` dependency fails to import on Python 3.14;
+newer Python versions are not supported by this submission. Before reusing an
+existing virtual environment, check `.venv/bin/python --version`. If it is not
+3.9, create a fresh Python 3.9 environment instead.
+
+Kafka 3.9.1 runs as a
 single KRaft broker/controller, with port 9092 exposed only on localhost. Its
 named volume retains messages across container restarts. Replication factor 1
 is appropriate for this local exercise, not fault-tolerant production use.
