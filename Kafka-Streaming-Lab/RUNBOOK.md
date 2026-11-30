@@ -2,10 +2,9 @@
 
 Source exercise: https://github.com/nourbenali/Kafka-Streaming
 
-This assignment includes both CSV and JSON streaming, each with clean and dirty
-input. The implementation uses the original transaction datasets. The supplied
-`json_lab/2015-summary.json` is a different flight dataset; the transaction-schema
-pipeline follows the lab's CSV-to-JSON task instead.
+Both parts use the supplied transaction CSV files, starting with clean data
+and then trying dirty data. The separate `json_lab/2015-summary.json` contains
+flight data and is not used in this CSV-to-JSON exercise.
 
 ## Start
 
@@ -19,14 +18,13 @@ python3.9 -m venv .venv
 .venv/bin/python setup_topics.py
 ```
 
-Use Python 3.9 (tested with 3.9.6), not an arbitrary `python3` installation.
-The retained `kafka-python==2.0.2` dependency fails to import on Python 3.14;
-newer Python versions are not supported by this submission. Before reusing an
-existing virtual environment, check `.venv/bin/python --version`. If it is not
-3.9, create a fresh Python 3.9 environment instead.
+Use Python 3.9; the tests ran on 3.9.6. The lab keeps
+`kafka-python==2.0.2`, which fails to import on Python 3.14. Newer Python
+versions are not supported here. If you already have a virtual environment,
+check `.venv/bin/python --version` and create a fresh one if it is not 3.9.
 
-Kafka 3.9.1 runs as a
-single KRaft broker/controller, with port 9092 exposed only on localhost. Its
+Kafka 3.9.1 runs as a single KRaft broker/controller, with port 9092 exposed
+only on localhost. Its
 named volume retains messages across container restarts. Replication factor 1
 is appropriate for this local exercise, not fault-tolerant production use.
 
@@ -98,8 +96,8 @@ for comparison. JSON messages use `user_id` as their key to keep each user's
 events together while the partition count remains fixed. Increasing partitions
 may change key-to-partition mapping for subsequent messages.
 
-The real-broker verification script increases a dedicated test topic from one
-to three partitions and repeats the two-consumer experiment.
+`verify_kafka.py` tests this by increasing a test topic from one to three
+partitions and running the two consumers again.
 
 ## JSON Schema and Routing
 
@@ -154,11 +152,11 @@ removing a required field such as `timestamp` is rejected. Unsupported schema
 versions are rejected. Replay with a fresh group lets the same validation logic
 inspect historical events and their original errors.
 
-## Checks and Evidence
+## Results
 
-The real-broker run on 2026-11-30 passed all seven integration checks. Evidence
-is saved in [results/20261130-083703/summary.json](results/20261130-083703/summary.json),
-with the individual producer and consumer logs in the same directory.
+The Kafka tests ran on 2026-11-30. All seven checks passed;
+[summary.json](results/20261130-083703/summary.json) records the results.
+The producer and consumer logs are in the same folder.
 
 | Experiment | Observed result |
 | --- | --- |
@@ -179,8 +177,8 @@ which one worker owned two. It is not a guarantee of equal workload in general.
 
 The eight dirty-input rejections were a missing amount, a nonnumeric user ID,
 two invalid timestamp formats, a nonnumeric amount, a duplicate transaction ID,
-a missing timestamp, and a truncated row. These decisions reject ambiguous
-data rather than silently inventing missing values or dates.
+a missing timestamp, and a truncated row. These rows are rejected because
+their missing or invalid values cannot be recovered from the input.
 
 ```bash
 .venv/bin/python -B -m unittest -v
@@ -192,15 +190,16 @@ precise offset commits. They also check that tombstones, invalid UTF-8 and
 non-finite JSON values are rejected without blocking the next valid event.
 The integration script uses a real broker and isolated
 `coursework-check-*` topics. It saves producer/consumer logs and `summary.json`
-under `results/<run-id>/`, leaving test topics available for inspection. Reuse
-the saved results when the inputs and implementation have not changed.
+under `results/<run-id>/`. Test topics are kept so their messages can be
+inspected after the run.
 
 ## Reflection
 
-Kafka stores byte sequences, so it does not validate CSV columns or JSON fields.
-CSV therefore needs an external agreement about column order and types. JSON
-makes field names explicit and supports optional additions, but still requires
-schema validation and compatibility rules. JSON alone does not fix bad data.
+The dirty CSV test shows that Kafka accepts records even when their fields are
+wrong: it stores bytes, not validated transactions. With CSV, the producer and
+consumer must agree on column order and types. JSON makes the fields easier to
+read and extend, but the consumer still needs validation. A missing timestamp
+is a problem in either format.
 
 Offsets identify positions within a partition and let consumer groups resume
 independently. Kafka's retained log also supports replay and debugging. It can
