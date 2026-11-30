@@ -1,0 +1,40 @@
+{
+  "json": {
+    "status": "passed",
+    "statuses": [
+      "rejected",
+      "rejected",
+      "rejected",
+      "rejected",
+      "rejected",
+      "accepted"
+    ],
+    "offsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "csv": {
+    "status": "passed",
+    "statuses": [
+      "rejected",
+      "rejected",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted"
+    ],
+    "offsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

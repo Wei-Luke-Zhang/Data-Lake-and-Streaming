@@ -1,0 +1,13 @@
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 0, "status": "accepted", "error": null, "value": "0"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 1, "status": "accepted", "error": null, "value": "1"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 2, "status": "accepted", "error": null, "value": "2"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 3, "status": "accepted", "error": null, "value": "3"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 4, "status": "accepted", "error": null, "value": "4"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 5, "status": "accepted", "error": null, "value": "5"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 6, "status": "accepted", "error": null, "value": "6"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 7, "status": "accepted", "error": null, "value": "7"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 8, "status": "accepted", "error": null, "value": "8"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 9, "status": "accepted", "error": null, "value": "9"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 10, "status": "accepted", "error": null, "value": "10"}
+{"action": "consumed", "client": "0", "topic": "coursework-check-20261130-083703-groups", "partition": 0, "offset": 11, "status": "accepted", "error": null, "value": "11"}
+{"action": "finished", "count": 12}

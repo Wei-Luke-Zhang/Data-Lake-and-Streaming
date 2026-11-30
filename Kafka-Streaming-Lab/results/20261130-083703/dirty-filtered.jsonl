@@ -1,0 +1,4 @@
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-dirty-filtered", "partition": 0, "offset": 0, "status": "accepted", "error": null, "value": {"transaction_id": 2, "user_id": 102, "amount": "250.50", "timestamp": "2024-01-01 10:00:20", "schema_version": 1}}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-dirty-filtered", "partition": 2, "offset": 0, "status": "accepted", "error": null, "value": {"transaction_id": 7, "user_id": 105, "amount": "310.00", "timestamp": "2024-01-01 10:04:10", "schema_version": 1}}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-dirty-filtered", "partition": 2, "offset": 1, "status": "accepted", "error": null, "value": {"transaction_id": 10, "user_id": 104, "amount": "199.99", "timestamp": "2024-01-01 10:06:15", "schema_version": 1}}
+{"action": "finished", "count": 3}

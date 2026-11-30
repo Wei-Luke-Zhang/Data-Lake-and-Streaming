@@ -1,0 +1,15 @@
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 0, "status": "accepted", "error": null, "value": "1,101,19.99,2024-01-01 10:00:05"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 1, "status": "accepted", "error": null, "value": "2,102,250.5,2024-01-01 10:00:20"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 2, "status": "accepted", "error": null, "value": "3,101,,2024-01-01 10:01:10"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 3, "status": "accepted", "error": null, "value": "4,abc,89.9,2024-01-01 10:02:00"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 4, "status": "accepted", "error": null, "value": "5,104,42.75,2024-01-01 10:02:45"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 5, "status": "accepted", "error": null, "value": "6,102,15.2,not-a-date"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 6, "status": "accepted", "error": null, "value": "7,105,310.0,2024-01-01 10:04:10"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 7, "status": "accepted", "error": null, "value": "8,101,12.99,2024-01-01 10:05:00"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 8, "status": "accepted", "error": null, "value": "9,106,seven,2024-01-01 10:05:40"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 9, "status": "accepted", "error": null, "value": "10,104,199.99,2024-01-01 10:06:15"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 10, "status": "accepted", "error": null, "value": "2,102,250.5,2024-01-01 10:00:20"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 11, "status": "accepted", "error": null, "value": "11,107,55.0,"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 12, "status": "accepted", "error": null, "value": "12,108,20.0,2024/01/01 10:10:00"}
+{"action": "consumed", "client": "lab-consumer", "topic": "coursework-check-20261130-083703-csv-dirty", "partition": 0, "offset": 13, "status": "accepted", "error": null, "value": "13,109"}
+{"action": "finished", "count": 14}

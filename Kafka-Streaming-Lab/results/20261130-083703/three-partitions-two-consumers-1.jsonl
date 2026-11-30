@@ -1,0 +1,5 @@
+{"action": "consumed", "client": "1", "topic": "coursework-check-20261130-083703-groups", "partition": 2, "offset": 0, "status": "accepted", "error": null, "value": "2"}
+{"action": "consumed", "client": "1", "topic": "coursework-check-20261130-083703-groups", "partition": 2, "offset": 1, "status": "accepted", "error": null, "value": "5"}
+{"action": "consumed", "client": "1", "topic": "coursework-check-20261130-083703-groups", "partition": 2, "offset": 2, "status": "accepted", "error": null, "value": "8"}
+{"action": "consumed", "client": "1", "topic": "coursework-check-20261130-083703-groups", "partition": 2, "offset": 3, "status": "accepted", "error": null, "value": "11"}
+{"action": "finished", "count": 4}

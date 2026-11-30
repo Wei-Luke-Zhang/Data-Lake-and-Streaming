@@ -1,0 +1,60 @@
+{
+  "run_id": "20261130-083703",
+  "topic_prefix": "coursework-check-20261130-083703",
+  "checks": [
+    {
+      "check": "csv_order_offsets_resume_replay",
+      "status": "passed",
+      "count": 200,
+      "resumed_count": 0,
+      "replayed_count": 200
+    },
+    {
+      "check": "csv_dirty_preserved",
+      "status": "passed",
+      "count": 14
+    },
+    {
+      "check": "json_clean",
+      "status": "passed",
+      "raw": 200,
+      "valid": 200,
+      "rejected": 0,
+      "filtered": 166
+    },
+    {
+      "check": "json_dirty",
+      "status": "passed",
+      "raw": 14,
+      "valid": 6,
+      "rejected": 8,
+      "filtered": 3
+    },
+    {
+      "check": "schema_evolution_malformed_and_json_replay",
+      "status": "passed",
+      "accepted": 2,
+      "rejected": 2
+    },
+    {
+      "check": "one-partition-two-consumers",
+      "status": "passed",
+      "partitions": 1,
+      "consumer_counts": [
+        12,
+        0
+      ],
+      "per_partition_offsets_increasing": true
+    },
+    {
+      "check": "three-partitions-two-consumers",
+      "status": "passed",
+      "partitions": 3,
+      "consumer_counts": [
+        8,
+        4
+      ],
+      "per_partition_offsets_increasing": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+test_bad_payloads_do_not_block_next_valid_event (test_lab.SchemaTests) ... ok
+test_clean_data (test_lab.SchemaTests) ... ok
+test_csv_quoting (test_lab.SchemaTests) ... ok
+test_dirty_data (test_lab.SchemaTests) ... ok
+test_malformed_amounts (test_lab.SchemaTests) ... ok
+test_reject_and_commit_only_handled_offset (test_lab.SchemaTests) ... ok
+test_schema_evolution (test_lab.SchemaTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+OK

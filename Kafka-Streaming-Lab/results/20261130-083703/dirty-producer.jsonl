@@ -1,0 +1,26 @@
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 2, "offset": 0}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 0, "offset": 0}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-filtered", "partition": 0, "offset": 0}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 1, "offset": 0}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-errors", "partition": 0, "offset": 0}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 0, "offset": 1}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-errors", "partition": 0, "offset": 1}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 2, "offset": 1}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 1, "offset": 1}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-errors", "partition": 0, "offset": 2}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 2, "offset": 2}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-filtered", "partition": 2, "offset": 0}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 2, "offset": 3}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 0, "offset": 2}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-errors", "partition": 0, "offset": 3}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 2, "offset": 4}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-filtered", "partition": 2, "offset": 1}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 0, "offset": 3}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-errors", "partition": 0, "offset": 4}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 2, "offset": 5}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-errors", "partition": 0, "offset": 5}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 1, "offset": 2}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-errors", "partition": 0, "offset": 6}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-raw", "partition": 0, "offset": 4}
+{"action": "sent", "topic": "coursework-check-20261130-083703-dirty-errors", "partition": 0, "offset": 7}
+{"action": "summary", "raw": 14, "valid": 6, "filtered": 3, "rejected": 8}
