@@ -123,4 +123,3 @@ while Spark applications are restarted, scaled, or changed independently.
 ```bash
 docker compose down -v
 ```
-
