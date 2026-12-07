@@ -1,8 +1,8 @@
 # Data Lake and Streaming
 
-Two streaming labs: a Python queue-based pipeline and a Kafka pipeline using
-CSV and JSON. Each folder includes the exercise, code, tests and notes on how
-to run it.
+Three streaming labs: a Python queue-based pipeline, a Kafka pipeline using
+CSV and JSON, and a Kafka to Spark Structured Streaming pipeline. Each folder
+includes the exercise, code, tests and notes on how to run it.
 
 ## Assignments
 
@@ -58,12 +58,42 @@ python -B -m unittest -v
 
 See the runbook for producer/consumer commands and replay experiments.
 
+### 3. Spark Streaming
+
+[Code and exercise](Spark-Streaming-Lab/) |
+[Runbook](Spark-Streaming-Lab/RUNBOOK.md)
+
+This lab connects Spark Structured Streaming to Kafka. The Python producer
+validates the supplied CSV and publishes typed JSON events. Spark parses the
+streaming DataFrame, filters transactions by amount, and writes the result to
+console, memory, or JSON sinks.
+
+- Input: 200 valid transaction events.
+- Filter: 166 events have an amount of at least 100.
+- Streaming modes: continuous processing-time micro-batches and finite
+  `availableNow` processing.
+- Verification: four offline tests and a real Docker run that published and
+  consumed 200 Kafka events and wrote 166 filtered Spark results.
+
+```bash
+cd Spark-Streaming-Lab
+python3.9 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 -B -m unittest -v
+```
+
+See the runbook for the Kafka and Spark Docker commands and the completed
+reflection questions.
+
 ## Recorded Results
 
 - [Python regression tests](Python-Streaming-Lab/verification.log)
 - [Kafka offline tests](Kafka-Streaming-Lab/offline_verification.log)
 - [Kafka integration results](Kafka-Streaming-Lab/results/20261130-083703/summary.json)
 - [Payload regression results](Kafka-Streaming-Lab/results/payload-review/summary.json)
+- [Spark offline verification](Spark-Streaming-Lab/verification.log)
+- [Spark integration verification](Spark-Streaming-Lab/integration_verification.log)
 
 Each results folder contains a summary and the producer/consumer logs.
 The payload tests cover the later fix for handling malformed messages.
@@ -74,3 +104,4 @@ The exercises and supplied datasets originate from the instructor repositories:
 
 - [nourbenali/Python-Streaming-Lab](https://github.com/nourbenali/Python-Streaming-Lab)
 - [nourbenali/Kafka-Streaming](https://github.com/nourbenali/Kafka-Streaming)
+- [nourbenali/Spark-Streaming](https://github.com/nourbenali/Spark-Streaming)

@@ -1,0 +1,9 @@
+test_supplied_dataset_publishes_all_events (test_lab.ProducerTests) ... ok
+test_csv_errors_include_line_number (test_lab.TransactionSchemaTests) ... ok
+test_invalid_values_are_rejected (test_lab.TransactionSchemaTests) ... ok
+test_parse_transaction_normalizes_types (test_lab.TransactionSchemaTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK

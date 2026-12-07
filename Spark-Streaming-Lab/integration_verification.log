@@ -1,0 +1,21 @@
+Spark Streaming integration verification - 2026-12-07
+
+Environment
+- Docker Engine 29.9.3
+- Kafka confluentinc/cp-kafka:7.5.0
+- Spark apache/spark:3.5.10-scala2.12-java17-python3-ubuntu
+- Connector org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10
+
+Checks
+1. Docker Compose started Zookeeper and Kafka and reported both healthy.
+2. The final producer published 200 JSON events to transactions-final.
+3. A broker-side consumer read exactly 200 events from transactions-final.
+4. Spark read the transactions topic from earliest offsets with an
+   availableNow trigger and a minimum amount of 100.
+5. The JSON sink contained exactly 166 filtered events.
+6. Spark printed both the Kafka source schema and filtered output schema.
+7. The Spark run completed with exit code 0 and no ERROR or Exception entry.
+
+Sample filtered event
+{"message_key":"103","transaction_id":1,"user_id":103,"amount":171.07,"event_timestamp":"2024-01-01 10:00:20","kafka_partition":2,"kafka_offset":0}
+
