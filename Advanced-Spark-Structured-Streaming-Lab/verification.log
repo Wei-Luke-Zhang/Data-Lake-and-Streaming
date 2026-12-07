@@ -1,0 +1,9 @@
+test_producer_preserves_all_original_lines (test_lab.ProducerTests) ... ok
+test_original_dataset_profile_is_stable (test_lab.ValidationTests) ... ok
+test_rejection_reasons_are_specific (test_lab.ValidationTests) ... ok
+test_valid_payload_is_normalized (test_lab.ValidationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK

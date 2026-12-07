@@ -1,7 +1,8 @@
 # Data Lake and Streaming
 
-Three streaming labs: a Python queue-based pipeline, a Kafka pipeline using
-CSV and JSON, and a Kafka to Spark Structured Streaming pipeline. Each folder
+Four streaming labs: a Python queue-based pipeline, a Kafka pipeline using
+CSV and JSON, a Kafka to Spark Structured Streaming pipeline, and an advanced
+Spark lab covering validation, watermarks and event-time windows. Each folder
 includes the exercise, code, tests and notes on how to run it.
 
 ## Assignments
@@ -86,6 +87,32 @@ python3 -B -m unittest -v
 See the runbook for the Kafka and Spark Docker commands and the completed
 reflection questions.
 
+### 4. Advanced Spark Structured Streaming
+
+[Code and exercise](Advanced-Spark-Structured-Streaming-Lab/) |
+[Runbook](Advanced-Spark-Structured-Streaming-Lab/RUNBOOK.md) |
+[Lab notes](Advanced-Spark-Structured-Streaming-Lab/LAB_NOTES.md)
+
+This lab publishes the original dirty event payloads to Kafka and validates
+them in Spark. Valid and invalid records are separated with explicit rejection
+reasons before applying a 10-minute watermark and three event-time windows.
+
+- Input: 1,000 original payloads; 85 valid and 915 invalid.
+- Windows: 5-minute tumbling, 5-minute/1-minute sliding, and 2-minute session.
+- Verification: four offline tests and a real Docker run of all four Spark
+  queries using separate checkpoints and JSON outputs.
+
+```bash
+cd Advanced-Spark-Structured-Streaming-Lab
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 -B -m unittest -v
+```
+
+See the runbook for the Kafka and Spark commands and the lab notes for the
+watermark, late-data and window analysis.
+
 ## Recorded Results
 
 - [Python regression tests](Python-Streaming-Lab/verification.log)
@@ -94,6 +121,9 @@ reflection questions.
 - [Payload regression results](Kafka-Streaming-Lab/results/payload-review/summary.json)
 - [Spark offline verification](Spark-Streaming-Lab/verification.log)
 - [Spark integration verification](Spark-Streaming-Lab/integration_verification.log)
+- [Advanced Spark offline verification](Advanced-Spark-Structured-Streaming-Lab/verification.log)
+- [Advanced Spark integration verification](Advanced-Spark-Structured-Streaming-Lab/integration_verification.log)
+- [Advanced Spark result summary](Advanced-Spark-Structured-Streaming-Lab/results/summary.json)
 
 Each results folder contains a summary and the producer/consumer logs.
 The payload tests cover the later fix for handling malformed messages.
@@ -105,3 +135,4 @@ The exercises and supplied datasets originate from the instructor repositories:
 - [nourbenali/Python-Streaming-Lab](https://github.com/nourbenali/Python-Streaming-Lab)
 - [nourbenali/Kafka-Streaming](https://github.com/nourbenali/Kafka-Streaming)
 - [nourbenali/Spark-Streaming](https://github.com/nourbenali/Spark-Streaming)
+- [nourbenali/Advanced-Spark-Structured-Streaming](https://github.com/nourbenali/Advanced-Spark-Structured-Streaming)

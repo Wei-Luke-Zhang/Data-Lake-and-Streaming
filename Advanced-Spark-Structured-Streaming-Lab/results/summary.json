@@ -1,0 +1,32 @@
+{
+  "run_date": "2026-12-07",
+  "input_records": 1000,
+  "valid_records": 85,
+  "invalid_records": 915,
+  "invalid_reason_counts": {
+    "malformed_json": 193,
+    "missing_device_id": 214,
+    "missing_temperature": 106,
+    "invalid_temperature_type": 208,
+    "temperature_out_of_range": 100,
+    "missing_country": 37,
+    "invalid_country": 57
+  },
+  "watermark_delay": "10 minutes",
+  "maximum_valid_event_time": "2025-12-17T13:29:07.066410",
+  "watermark_after_input_batch": "2025-12-17T13:19:07.066410",
+  "append_mode_outputs": {
+    "tumbling": {
+      "rows": 69,
+      "event_count_sum": 70
+    },
+    "sliding": {
+      "rows": 350,
+      "event_count_sum": 355
+    },
+    "session": {
+      "rows": 70,
+      "event_count_sum": 71
+    }
+  }
+}

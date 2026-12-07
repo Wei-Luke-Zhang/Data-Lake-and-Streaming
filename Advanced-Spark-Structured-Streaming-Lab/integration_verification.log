@@ -1,0 +1,28 @@
+Advanced Spark Structured Streaming integration verification - 2026-12-07
+
+Environment
+- Docker Engine 29.9.3
+- Kafka confluentinc/cp-kafka:7.5.0
+- Spark apache/spark:3.5.10-scala2.12-java17-python3-ubuntu
+- Connector org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10
+
+Input integrity
+- Original input lines: 1000
+- SHA-256: 9952ac2b195a9e23f9e90f5c13038a454400d7d202c002715183bf6d29d83780
+- The producer published all 1000 lines without parsing or editing them.
+
+Validation
+- Valid events: 85
+- Invalid events: 915
+- Invalid reasons: missing_device_id 214, invalid_temperature_type 208,
+  malformed_json 193, missing_temperature 106,
+  temperature_out_of_range 100, invalid_country 57, missing_country 37.
+
+Window queries with a 10-minute watermark and append-mode JSON sinks
+- Tumbling 5 minutes: 69 output groups, summed event_count 70.
+- Sliding 5 minutes / 1-minute slide: 350 groups, summed event_count 355.
+- Session 2-minute gap: 70 sessions, summed event_count 71.
+
+All four Spark queries completed with exit code 0. The log contained no ERROR,
+Exception, or AnalysisException entry. Separate checkpoint directories were
+used for invalid, tumbling, sliding, and session queries.
