@@ -1,0 +1,9 @@
+test_offline_scores_are_finite_and_rank_fraud_higher (test_lab.ModelTests) ... ok
+test_producer_builds_typed_events_and_controlled_drift (test_lab.ModelTests) ... ok
+test_sample_and_training_profile (test_lab.ModelTests) ... ok
+test_saved_model_has_useful_holdout_metrics (test_lab.ModelTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.025s
+
+OK

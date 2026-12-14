@@ -1,0 +1,15 @@
+{
+  "run_date": "2026-12-14",
+  "topic": "transactions",
+  "partitions": 3,
+  "replication_factor": 1,
+  "initial_messages": 12,
+  "same_group_restart_messages": 0,
+  "new_group_replay_messages": 12,
+  "consumer_group_distribution": {
+    "worker_1": 4,
+    "worker_2": 8
+  },
+  "final_group_lag": 0,
+  "dataset_sha256": "a513b2015d96a0af5bf7709b3c75d3d4beefb0b76a8c8a4db0491284c6b2a90f"
+}

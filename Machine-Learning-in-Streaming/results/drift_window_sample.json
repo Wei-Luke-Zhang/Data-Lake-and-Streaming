@@ -1,0 +1,16 @@
+{
+  "window": {
+    "start": "2025-01-01T23:30:00.000Z",
+    "end": "2025-01-02T00:00:00.000Z"
+  },
+  "event_count": 24,
+  "mean_fraud_probability": 0.3303516411282877,
+  "predicted_fraud_rate": 0.25,
+  "observed_label_rate": 0.125,
+  "mean_amount": 234.45874999999998,
+  "anomaly_rate": 0.25,
+  "injected_drift_fraction": 0.6666666666666666,
+  "amount_drift": false,
+  "prediction_drift": true,
+  "potential_drift": true
+}

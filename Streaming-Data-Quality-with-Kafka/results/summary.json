@@ -1,0 +1,22 @@
+{
+  "run_date": "2026-12-14",
+  "input_records": 56,
+  "valid_records": 34,
+  "invalid_records": 22,
+  "invalid_reason_counts": {
+    "invalid_count_type": 8,
+    "missing_origin_country": 2,
+    "negative_count": 3,
+    "missing_destination_country": 2,
+    "malformed_json": 3,
+    "missing_count": 4,
+    "empty_destination_country": 1
+  },
+  "topics": {
+    "flights.raw": 56,
+    "flights.valid": 34,
+    "flights.invalid": 22
+  },
+  "input_sha256": "0f92364411b8f50a1ca8cc305e16cb2d4ac2dfc6cd268edc1470ee53f3329897",
+  "instructor_producer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

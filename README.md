@@ -1,9 +1,10 @@
 # Data Lake and Streaming
 
-Four streaming labs: a Python queue-based pipeline, a Kafka pipeline using
-CSV and JSON, a Kafka to Spark Structured Streaming pipeline, and an advanced
-Spark lab covering validation, watermarks and event-time windows. Each folder
-includes the exercise, code, tests and notes on how to run it.
+All five required streaming labs and both optional extra-credit labs. The work
+progresses from Python queues and Kafka fundamentals to Spark event-time
+processing, streaming machine learning, CLI experiments, and Kafka data-quality
+routing. Each folder includes the completed exercise, verification evidence,
+and notes on how to run it.
 
 ## Assignments
 
@@ -113,6 +114,40 @@ python3 -B -m unittest -v
 See the runbook for the Kafka and Spark commands and the lab notes for the
 watermark, late-data and window analysis.
 
+### 5. Machine Learning in Streaming
+
+[Code and exercise](Machine-Learning-in-Streaming/) |
+[Runbook](Machine-Learning-in-Streaming/RUNBOOK.md) |
+[Lab notes](Machine-Learning-in-Streaming/LAB_NOTES.md)
+
+This lab trains a fraud model offline, applies it to Kafka events in Spark, flags
+event anomalies, and monitors windowed model behavior for drift.
+
+- Sample: 2,100 credit-card records, including 100 fraud cases.
+- Holdout results: ROC-AUC 0.944 and recall 0.80.
+- Integration: 2,100 streaming predictions, 441 anomalies, and 95 monitoring
+  windows from three successful Spark queries.
+
+## Optional Extra Credit
+
+### 6. Hands-on Kafka
+
+[CLI exercise and evidence](Hands-on-Kafka/) |
+[Commands and reflections](Hands-on-Kafka/CLI_NOTES.md)
+
+The Kafka CLI experiment covers topic inspection, partitions, offsets, replay,
+and two consumers sharing a group. It contains no producer or consumer
+application code, as required by the assignment.
+
+### 7. Streaming Data Quality with Kafka
+
+[Code and exercise](Streaming-Data-Quality-with-Kafka/) |
+[Runbook](Streaming-Data-Quality-with-Kafka/RUNBOOK.md)
+
+The consumer safely validates the 56 original dirty JSON lines and routes 34
+valid and 22 invalid records to separate topics. The instructor's input and
+empty producer file remain unchanged.
+
 ## Recorded Results
 
 - [Python regression tests](Python-Streaming-Lab/verification.log)
@@ -124,6 +159,12 @@ watermark, late-data and window analysis.
 - [Advanced Spark offline verification](Advanced-Spark-Structured-Streaming-Lab/verification.log)
 - [Advanced Spark integration verification](Advanced-Spark-Structured-Streaming-Lab/integration_verification.log)
 - [Advanced Spark result summary](Advanced-Spark-Structured-Streaming-Lab/results/summary.json)
+- [Streaming ML offline verification](Machine-Learning-in-Streaming/verification.log)
+- [Streaming ML integration summary](Machine-Learning-in-Streaming/results/integration_summary.json)
+- [Hands-on Kafka CLI verification](Hands-on-Kafka/verification.log)
+- [Hands-on Kafka summary](Hands-on-Kafka/results/summary.json)
+- [Kafka data-quality verification](Streaming-Data-Quality-with-Kafka/verification.log)
+- [Kafka data-quality integration summary](Streaming-Data-Quality-with-Kafka/results/summary.json)
 
 Each results folder contains a summary and the producer/consumer logs.
 The payload tests cover the later fix for handling malformed messages.
@@ -136,3 +177,6 @@ The exercises and supplied datasets originate from the instructor repositories:
 - [nourbenali/Kafka-Streaming](https://github.com/nourbenali/Kafka-Streaming)
 - [nourbenali/Spark-Streaming](https://github.com/nourbenali/Spark-Streaming)
 - [nourbenali/Advanced-Spark-Structured-Streaming](https://github.com/nourbenali/Advanced-Spark-Structured-Streaming)
+- [nourbenali/Machine-Learning-in-Streaming](https://github.com/nourbenali/Machine-Learning-in-Streaming)
+- [nourbenali/Hands-on-Kafka](https://github.com/nourbenali/Hands-on-Kafka)
+- [nourbenali/Streaming-Data-Quality-with-Kafka](https://github.com/nourbenali/Streaming-Data-Quality-with-Kafka)

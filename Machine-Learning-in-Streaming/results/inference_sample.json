@@ -1,0 +1,11 @@
+{
+  "event_id": "creditcard-000000",
+  "event_time": "2025-01-01T00:00:10.000Z",
+  "Amount": 121.5,
+  "fraud_probability": 0.018181643306840346,
+  "predicted_fraud": 0,
+  "label": 0,
+  "drifted": false,
+  "source_partition": 0,
+  "source_offset": 0
+}

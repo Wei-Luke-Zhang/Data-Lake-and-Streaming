@@ -1,0 +1,26 @@
+{
+  "run_date": "2026-12-14",
+  "source_records": 2100,
+  "injected_drift_records": 1050,
+  "actual_fraud": 100,
+  "predicted_fraud": 404,
+  "confusion_matrix": {
+    "true_positive": 94,
+    "false_positive": 310,
+    "true_negative": 1690,
+    "false_negative": 6
+  },
+  "clean_mean_fraud_probability": 0.11734949128197913,
+  "drifted_mean_fraud_probability": 0.34607942490477583,
+  "anomaly_records": 441,
+  "monitoring": {
+    "windows": 95,
+    "potential_drift_windows": 50,
+    "clean_windows": 47,
+    "flagged_clean_windows": 5,
+    "drift_windows": 48,
+    "flagged_drift_windows": 45
+  },
+  "sample_sha256": "3e1c5308b422b5a2d7276011dc970cb7909e58189496ee94c666c0b7a1c00f53",
+  "full_source_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+}

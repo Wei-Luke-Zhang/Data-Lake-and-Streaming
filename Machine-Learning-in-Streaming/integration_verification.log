@@ -1,0 +1,21 @@
+Integration verification: 2026-12-14
+
+Environment:
+- Docker Engine 29.9.3
+- Kafka confluentinc/cp-kafka:7.5.0
+- Spark apache/spark:3.5.10-scala2.12-java17-python3-ubuntu
+- Connector org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10
+
+Producer:
+- Published records: 2100
+- Fraud labels: 100
+- Controlled drift records: 1050
+- Kafka end offset: 2100
+
+Spark available-now JSON queries:
+- Streaming inference: exit 0, 2100 output records
+- Anomaly detection: exit 0, 441 output records
+- Drift monitoring: exit 0, 95 closed window records
+
+No ERROR, Exception, AnalysisException, or Python traceback was found in the
+final query logs. Each query used its own output and checkpoint directory.

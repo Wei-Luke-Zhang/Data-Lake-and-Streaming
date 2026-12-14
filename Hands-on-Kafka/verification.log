@@ -1,0 +1,88 @@
+=== START ===
+ Network hands-on-kafka_default Creating
+ Network hands-on-kafka_default Creating
+ Network hands-on-kafka_default Created
+ Network hands-on-kafka_default Created
+ Container hands-on-kafka-zookeeper-1 Creating
+ Container hands-on-kafka-zookeeper-1 Created
+ Container hands-on-kafka-kafka-1 Creating
+ Container hands-on-kafka-kafka-1 Created
+ Container hands-on-kafka-zookeeper-1 Starting
+ Container hands-on-kafka-zookeeper-1 Started
+ Container hands-on-kafka-zookeeper-1 Waiting
+ Container hands-on-kafka-zookeeper-1 Healthy
+ Container hands-on-kafka-kafka-1 Starting
+ Container hands-on-kafka-kafka-1 Started
+ Container hands-on-kafka-zookeeper-1 Waiting
+ Container hands-on-kafka-kafka-1 Waiting
+ Container hands-on-kafka-zookeeper-1 Healthy
+ Container hands-on-kafka-kafka-1 Healthy
+NAME                         IMAGE                             COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+hands-on-kafka-kafka-1       confluentinc/cp-kafka:7.5.0       "/etc/confluent/dock…"   kafka       13 seconds ago   Up 6 seconds (healthy)    0.0.0.0:19094->19094/tcp, [::]:19094->19094/tcp
+hands-on-kafka-zookeeper-1   confluentinc/cp-zookeeper:7.5.0   "/etc/confluent/dock…"   zookeeper   13 seconds ago   Up 12 seconds (healthy)   2181/tcp, 2888/tcp, 3888/tcp
+=== CREATE/DESCRIBE ===
+Created topic transactions.
+Topic: transactions	TopicId: 5-r5gJn2SW-mMZUSib45xQ	PartitionCount: 3	ReplicationFactor: 1	Configs:
+	Topic: transactions	Partition: 0	Leader: 1	Replicas: 1	Isr: 1
+	Topic: transactions	Partition: 1	Leader: 1	Replicas: 1	Isr: 1
+	Topic: transactions	Partition: 2	Leader: 1	Replicas: 1	Isr: 1
+=== PRODUCE 12 ===
+=== CONSUME 12 WITH METADATA ===
+Partition:1	Offset:0	2,104,337.1,2024-01-01 10:00:26
+Partition:1	Offset:1	4,110,315.02,2024-01-01 10:01:02
+Partition:1	Offset:2	6,102,474.14,2024-01-01 10:01:28
+Partition:1	Offset:3	8,102,105.6,2024-01-01 10:02:16
+Partition:1	Offset:4	10,106,170.17,2024-01-01 10:03:09
+Partition:1	Offset:5	12,102,272.85,2024-01-01 10:03:52
+Partition:2	Offset:0	1,103,171.07,2024-01-01 10:00:20
+Partition:2	Offset:1	3,105,115.75,2024-01-01 10:00:34
+Partition:2	Offset:2	5,110,84.83,2024-01-01 10:01:19
+Partition:2	Offset:3	7,103,258.89,2024-01-01 10:02:08
+Partition:2	Offset:4	9,104,42.27,2024-01-01 10:02:32
+Partition:2	Offset:5	11,105,93.49,2024-01-01 10:03:18
+Processed a total of 12 messages
+=== GROUP FIRST READ ===
+Processed a total of 12 messages
+
+Consumer group 'replay-demo' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+replay-demo     transactions    0          0               0               0               -               -               -
+replay-demo     transactions    1          6               6               0               -               -               -
+replay-demo     transactions    2          6               6               0               -               -               -
+=== SAME GROUP RESTART (EXPECT 0) ===
+Processed a total of 0 messages
+restart_exit=124 restart_messages=0
+=== NEW GROUP REPLAY ===
+Processed a total of 12 messages
+fresh_group_messages=12
+=== TWO CONSUMERS, SAME GROUP ===
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                           HOST            CLIENT-ID
+workers         transactions    0          -               0               -               console-consumer-a2351e6c-ad48-4b9a-ad65-4f0eeeedcff1 /172.20.0.3     console-consumer
+workers         transactions    1          -               6               -               console-consumer-a2351e6c-ad48-4b9a-ad65-4f0eeeedcff1 /172.20.0.3     console-consumer
+workers         transactions    2          -               6               -               console-consumer-d01f8d84-f311-4596-ad53-4e759c519fb9 /172.20.0.3     console-consumer
+worker_1_exit=124 messages=4
+worker_2_exit=124 messages=8
+--- worker 1 ---
+Partition:2	Offset:6	group-message-09
+Partition:2	Offset:7	group-message-10
+Partition:2	Offset:8	group-message-11
+Partition:2	Offset:9	group-message-12
+--- worker 2 ---
+Partition:1	Offset:6	group-message-05
+Partition:1	Offset:7	group-message-06
+Partition:1	Offset:8	group-message-07
+Partition:1	Offset:9	group-message-08
+Partition:0	Offset:0	group-message-01
+Partition:0	Offset:1	group-message-02
+Partition:0	Offset:2	group-message-03
+Partition:0	Offset:3	group-message-04
+=== FINAL GROUP OFFSETS ===
+
+Consumer group 'workers' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+workers         transactions    0          4               4               0               -               -               -
+workers         transactions    1          10              10              0               -               -               -
+workers         transactions    2          10              10              0               -               -               -

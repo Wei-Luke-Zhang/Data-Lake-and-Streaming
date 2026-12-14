@@ -1,0 +1,9 @@
+test_bad_data_has_specific_errors (test_consumer.ValidationTests) ... ok
+test_every_source_line_routes_without_crashing (test_consumer.ValidationTests) ... ok
+test_invalid_utf8_routes_to_invalid (test_consumer.ValidationTests) ... ok
+test_valid_record_is_cleaned (test_consumer.ValidationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

@@ -1,0 +1,16 @@
+Integration verification: 2026-12-14
+
+Environment:
+- Docker Engine 29.9.3
+- Kafka confluentinc/cp-kafka:7.5.0
+- kafka-python 3.0.13
+
+Observed topic counts:
+- flights.raw: 56
+- flights.valid: 34
+- flights.invalid: 22
+
+The consumer processed all 56 original source lines and exited normally.
+Every input record was routed exactly once in this isolated run. The original
+input file and the instructor's empty producer.py retained their original
+SHA-256 hashes.
